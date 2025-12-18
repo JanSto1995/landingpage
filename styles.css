@@ -1,0 +1,136 @@
+:root{
+  --bg0:#0a0a12;
+  --card: rgba(20,20,28,.62);
+  --stroke: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.62);
+  --shadow: 0 30px 90px rgba(0,0,0,.55);
+  --r: 28px;
+  --g1: rgba(105,0,255,.92);
+  --g2: rgba(255,0,140,.92);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background: var(--bg0);
+}
+
+.bg{
+  position:fixed; inset:0;
+  background:
+    radial-gradient(1200px 700px at 30% 10%, rgba(255,0,140,.18), transparent 58%),
+    radial-gradient(900px 600px at 80% 25%, rgba(105,0,255,.20), transparent 58%),
+    linear-gradient(180deg, #090910 0%, #05050a 100%);
+  z-index:-2;
+}
+
+.wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+}
+
+.card{
+  width:min(430px, 94vw);
+  border-radius: var(--r);
+  background: var(--card);
+  border:1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  overflow:hidden;
+  animation: pop .55s cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+@keyframes pop{
+  from{ transform: translateY(18px) scale(.96); opacity:0; }
+  to{ transform: translateY(0) scale(1); opacity:1; }
+}
+
+.hero{
+  height: 340px;
+  background: url("./olivia.webp") center 15% / cover no-repeat;
+  position:relative;
+}
+
+/* Gradient fade so text area is darker */
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.05) 0%,
+    rgba(0,0,0,.15) 45%,
+    rgba(0,0,0,.75) 100%
+  );
+}
+
+.content{
+  padding: 18px 18px 22px;
+  text-align:center;
+}
+
+h1{
+  margin: 4px 0 4px;
+  font-size: 34px;
+}
+
+.handle{
+  margin:0;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.meta{
+  margin: 10px 0 0;
+  color: rgba(255,255,255,.76);
+  font-size: 14px;
+}
+
+.pill-row{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin: 14px 0 20px;
+}
+
+.pill{
+  padding:8px 14px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.82);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.cta{
+  display:block;
+  width:100%;
+  border:none;
+  border-radius: 18px;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 850;
+  color: white;
+  cursor:pointer;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+  box-shadow: 0 18px 45px rgba(105,0,255,.22);
+}
+
+.sub{
+  margin: 12px 0 0;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+}
+
+.footer{
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+}
